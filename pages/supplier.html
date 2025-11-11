@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplier Page</title>
+  <link rel="stylesheet" href="supplier.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <video autoplay muted loop class="video-bg">
+    <source src="../src/vecteezy_businessman-working-with-smart-phone-and-laptop-and-digital_13823482.MOV" type="video/mp4">
+    Your browser does not support video.
+  </video>
+  <div class="overlay"></div>
+   <div class="Header">
+            <div class="info">
+               <div class="logo">
+        <img style="height: 50px; width: 70px;" src="../src/logoo.png" alt="logo">
+        <h4>MI PLYWOOD</h4>
+    </div>
+            </div>
+          <div class="navbar">
+  <ul class="handle">
+    <li><a href="../Main.html">Home</a></li>
+    <li><a href="customer.html">Customers</a></li>
+    <li><a href="supplier.html" class="active">Suppliers</a></li>
+  </ul>
+</div>
+
+        </div>
+   <div class="container">
+    
+    <h1>Supplier Purchase Records</h1><br>
+<form id="supplierForm">
+      <div>
+        <label for="supplierName">Supplier Name:</label>
+        <input type="text" id="supplierName" required>
+      </div>
+      <div>
+        <label for="date">Purchase Date:</label>
+        <input type="date" id="date" required>
+      </div>
+      <div>
+        <label for="item">Product:</label>
+        <input type="text" id="item" required>
+      </div>
+      <div>
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" required>
+      </div>
+      <div>
+        <label for="price">Price per Unit:</label>
+        <input type="number" id="price" required>
+      </div>
+      <div>
+        <label for="delivered">Delivered Amount:</label>
+        <input type="number" id="delivered" required>
+      </div>
+      <button type="submit">Save Purchase</button>
+    </form>
+
+<h2>All Purchases</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Supplier Name</th>
+          <th>Purchase Date</th>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price per Unit</th>
+          <th>Total</th>
+          <th>Delivered</th>
+          <th>Remaining</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="supplierTableBody"></tbody>
+    </table>
+
+    <button class="export-btn" onclick="exportToExcel()">Export to Excel</button>
+  </div>
+
+<br>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+
+  <script src="supplier.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Page</title>
+  <link rel="stylesheet" href="customer.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- Background Video -->
+  <video autoplay muted loop class="video-bg">
+    <source src="../src/vecteezy_businessman-working-with-smart-phone-and-laptop-and-digital_13823482.MOV" type="video/mp4">
+    Your browser does not support video.
+  </video>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <div class="Header">
+    <div class="info">
+     <div class="logo">
+        <img style="height: 50px; width: 70px;" src="../src/logoo.png" alt="logo">
+        <h4>MI PLYWOOD</h4>
+    </div>
+    </div>
+    <div class="navbar">
+      <ul class="handle">
+        <li><a href="../Main.html">Home</a></li>
+        <li><a href="supplier.html">Suppliers</a></li>
+        <li><a href="customer.html" class="active">Customers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container">
+    <h1 id="title-cust">Customer Record System</h1>
+    <br>
+    <h2>Add Customer Record</h2>
+    <form id="customerForm">
+      <input type="text" id="customerName" placeholder="Customer Name" required>
+      <input type="date" id="date" required>
+      <input type="date" id="dueDate" required>
+      <input type="text" id="orderDetails" placeholder="Order Details" required>
+      <input type="number" id="price" placeholder="Price per Item" required>
+      <input type="number" id="quantity" placeholder="Quantity" required>
+      <input type="number" id="received" placeholder="Received Amount" required>
+      <button type="submit">Add</button>
+    </form>
+    <h2 style="padding: 5px;">Search Customers : </h2>
+    <input type="text" id="searchInput" placeholder="Search by name" onkeyup="searchCustomer()">
+
+    <h2 style="text-align: center;">Customer Records </h2>
+    <table id="customerTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Date</th>
+          <th>Due Date</th>
+          <th>Order Details</th>
+          <th>Price/Item</th>
+          <th>Quantity</th>
+          <th>Delivered Amount</th>
+          <th>Received</th>
+          <th>Remaining Balance</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Calculate Records by Date</h2>
+    <input type="date" id="startDate">
+    <input type="date" id="endDate">
+    <button onclick="filterByDate()">Total</button>
+    <button onclick="clearFilter()">Clear</button>
+
+    <div id="billSummary" style="margin-top:15px; font-weight:bold;"></div>
+    <br>
+    <button onclick="exportExcel()">Export to Excel</button>
+    <button onclick="exportPDF()">Export to PDF</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="customer.js"></script>
+
+</body>
+</html>
